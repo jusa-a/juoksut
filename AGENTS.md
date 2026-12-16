@@ -295,6 +295,8 @@ Login product — no Facebook Page).
 
 ## Branch workflow
 
+A small change that passes lint, tests and the build is committed straight to `main`, with no branch or
+PR. A change that needs a look on the deployed site first goes through a preview branch:
 Cloudflare Pages auto-builds previews for non-main branches.
 
 ```bash
