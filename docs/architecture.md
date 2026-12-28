@@ -8,19 +8,19 @@
 
 JUOKSUT is a Nuxt 4 (Vue 3 + Nitro) website and webshop deployed to Cloudflare
 Pages. It uses on-demand SSR where current product data and social metadata
-matter, and prerenders selected stable pages.
+matter, and prerenders the homepage.
 
 | Concern                    | Current implementation                                          |
 | -------------------------- | --------------------------------------------------------------- |
 | Runtime                    | Nuxt 4 / Nitro, Cloudflare Pages preset with Node compatibility |
-| Local toolchain            | Node 22, Yarn 4 through Corepack                                |
+| Local toolchain            | Node 24, Yarn 4 through Corepack                                |
 | Database                   | Cloudflare D1 `juoksut-products`, bound as `D1`                 |
 | Media                      | Public Cloudflare R2 assets at `https://cdn.juoksut.run`        |
 | Payments and buyer records | Stripe Checkout and Stripe Customers                            |
 | Free event signups         | Lightspeed HQ, called over the `HQ` service binding             |
 | Client state               | Pinia; cart persists only in browser localStorage               |
 
-`/` and `/join` are prerendered. `/shop`, `/shop/**`, `/archive` and
+`/` is prerendered. `/join`, `/shop`, `/shop/**`, `/archive` and
 `/events/**` render on demand. `/success` is client-only. `/orders` permanently redirects to `/terms-and-conditions`,
 `/fastlane-friday` to `/events/fastlane-friday`.
 
@@ -138,6 +138,11 @@ Stripe access only for an explicitly approved production action.
 
 - Instagram Graph API feeds the homepage video and archive. The token is stored
   server-side in D1; a 30-minute D1 cache reduces API calls.
+  Token setup, once: create a Meta app with Instagram Login for Business,
+  generate a long-lived user token, and store it with its ISO expiry date in
+  `instagram_token` (id 1) through `scripts/wrangler-remote.sh` with
+  `--command`, never in a migration file, which would commit it. The site
+  refreshes it by itself from seven days before expiry.
 - Free event signups (Fastlane Friday first) are owned by Lightspeed HQ, which
   sends the emails and runs the Turnstile check; the site renders them through
   the `HQ` binding.
