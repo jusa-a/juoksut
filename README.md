@@ -7,8 +7,8 @@ Live site: https://juoksut.run/
 ## Overview
 
 This Nuxt 4 app powers both the public site and the shop. It runs on Cloudflare
-Pages with a Cloudflare D1 database and Stripe Checkout for payments. Static
-pages are pre-rendered; shop pages are rendered on demand at the edge so their
+Pages with a Cloudflare D1 database and Stripe Checkout for payments. The
+homepage is pre-rendered; shop pages are rendered on demand at the edge so their
 product and social metadata stay current.
 
 ## Features
@@ -28,11 +28,11 @@ product and social metadata stay current.
 - Pinia + pinia-plugin-persistedstate
 - Stripe (server SDK + Stripe.js)
 - Cloudflare Pages + Functions, Cloudflare D1
-- Yarn 4 • Node 22
+- Yarn 4 • Node 24
 
 ## Prerequisites
 
-- Node 22 (see `.nvmrc`)
+- Node 24 (see `.nvmrc`)
 - Yarn 4
 - Cloudflare Wrangler (for D1 and Pages preview)
 - Stripe CLI (optional, for local webhook testing)
@@ -132,7 +132,7 @@ corepack yarn dev --host
 ```
 
 By default the app runs at http://localhost:3000. `/shop` and `/shop/**` are
-on-demand SSR; the homepage and selected static pages are pre-rendered.
+on-demand SSR; the homepage is pre-rendered.
 
 ## Stripe integration
 
@@ -213,11 +213,11 @@ Update `public/sitemap.xml` when a public route is added or removed.
 - Webhook signature verification fails: ensure `STRIPE_WEBHOOK_SECRET` is set when testing locally with Stripe CLI.
 - D1 errors locally: make sure the DB exists and you ran the schema/seed scripts; check the binding name `D1` in `wrangler.toml`.
 - Product images missing: assets are fetched from `https://cdn.juoksut.run/products/{slug}/`; confirm images exist at the CDN.
-- Node/Yarn mismatch: use Node 22 and Yarn 4 through Corepack (the exact version is in `packageManager`).
+- Node/Yarn mismatch: use Node 24 and Yarn 4 through Corepack (the exact version is in `packageManager`).
 
 ## License
 
-MIT — see `LICENSE`.
+MIT — see `LICENCE`.
 
 ## Contact
 

@@ -1,18 +1,13 @@
--- Use the wrangler d1 CLI to create a test database locally.
--- npx wrangler d1 create juoksut-products
-
--- Run the following command to apply the schema to your test database:
--- use --remote flag to run the command against the remote database
--- npx wrangler d1 execute --local juoksut-products --file ./d1/schema.sql
--- npx wrangler d1 execute --remote juoksut-products --file ./d1/schema.sql
-
--- Add a new column to the products table for prices
--- npx wrangler d1 execute --local juoksut-products --command="ALTER TABLE products ADD COLUMN price INTEGER NOT NULL DEFAULT 0;"
--- npx wrangler d1 execute --remote juoksut-products --command="ALTER TABLE products ADD COLUMN price INTEGER NOT NULL DEFAULT 0;"
--- ALTER TABLE products ADD COLUMN price INTEGER NOT NULL DEFAULT 0; -- Price in cents (e.g., 1999 for €19.99)
+-- Schema of the site's D1 database, run whole only on a LOCAL one: it starts by
+-- dropping tables. NEVER run this file with --remote.
+--
+-- Schema and seed: corepack yarn db:reset:local
+-- Schema only:     npx wrangler d1 execute juoksut-products --local --file ./d1/schema.sql
+--
+-- A remote database changes through a small file in migrations/ (see AGENTS.md).
 
 
--- Dev reset: drop existing tables (safe locally)
+-- Dev reset: drop existing tables (local only)
 DROP TABLE IF EXISTS signups;
 DROP TABLE IF EXISTS events;
 DROP TABLE IF EXISTS event_pages;

@@ -53,7 +53,7 @@ export default defineNuxtConfig({
     // Keep shop pages server-rendered so OG/meta tags are available to crawlers
     '/shop': { prerender: false },
     '/shop/**': { prerender: false },
-    // Archive: SSR for meta tags, videos load client-side (D1 not available in SSR sub-requests)
+    // Archive: SSR for meta tags; the video rows are built client-side
     '/archive': { prerender: false },
     // Keep old shared links working after the terms page moved to its own URL.
     '/orders': { redirect: { to: '/terms-and-conditions', statusCode: 301 } },
